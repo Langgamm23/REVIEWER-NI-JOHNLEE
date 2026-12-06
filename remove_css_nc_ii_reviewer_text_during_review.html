@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS NC II Reviewer | Website ni John Lee</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #061539;
+      color: #f8fafc;
+    }
+
+    /* Dynamic adaptive viewport container with Navy Blue to Light Blue gradient */
+    .app-viewport {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(160deg, #071738 0%, #0d2b66 48%, #1b599e 82%, #38bdf8 100%);
+    }
+
+    .glass-card {
+      background: #0a1d44;
+      border: 1px solid #264b8a;
+      box-shadow: 0 10px 25px -5px rgba(3, 10, 28, 0.55);
+    }
+
+    .play-btn-glow {
+      background: #1d63b8;
+      border: 1px solid #60a5fa;
+      box-shadow: 0 4px 0 #0c356a;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+    }
+
+    .play-btn-glow:hover {
+      background: #2573d1;
+    }
+
+    .play-btn-glow:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0c356a;
+    }
+
+    .option-btn {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      border: 1.5px solid #264b8a;
+      background: #0e2657;
+    }
+
+    .option-btn:not(:disabled):hover {
+      border-color: #60a5fa;
+      background: #153678;
+    }
+
+    .option-btn:not(:disabled):active {
+      background: #1a418f;
+    }
+
+    /* Right Answer - Crisp Green */
+    .option-correct {
+      background: #064e3b !important;
+      border-color: #10b981 !important;
+      color: #ecfdf5 !important;
+    }
+
+    .option-correct .option-badge {
+      background-color: #10b981 !important;
+      color: #022c22 !important;
+      border-color: #34d399 !important;
+    }
+
+    /* Wrong Answer - Crisp Red */
+    .option-wrong {
+      background: #7f1d1d !important;
+      border-color: #ef4444 !important;
+      color: #fef2f2 !important;
+    }
+
+    .option-wrong .option-badge {
+      background-color: #ef4444 !important;
+      color: #ffffff !important;
+      border-color: #f87171 !important;
+    }
+
+    .option-dimmed {
+      opacity: 0.55;
+    }
+
+    .glass-card {
+      background: rgba(7, 23, 56, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(186, 230, 253, 0.24);
+      box-shadow: 0 25px 50px -12px rgba(3, 12, 34, 0.68);
+    }
+
+    .play-btn-glow {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #38bdf8 100%);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .play-btn-glow:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 42px rgba(125, 211, 252, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .play-btn-glow:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .option-btn {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1.5px solid rgba(186, 230, 253, 0.24);
+      background: rgba(12, 36, 82, 0.72);
+    }
+
+    .option-btn:not(:disabled):hover {
+      border-color: rgba(125, 211, 252, 0.75);
+      background: rgba(23, 62, 130, 0.88);
+      transform: translateX(4px);
+    }
+
+    .option-btn:not(:disabled):active {
+      transform: scale(0.99);
+    }
+
+    /* Right Answer - Vibrant Green */
+    .option-correct {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.42)) !important;
+      border-color: #10b981 !important;
+      color: #ecfdf5 !important;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.32);
+    }
+
+    .option-correct .option-badge {
+      background-color: #10b981 !important;
+      color: #022c22 !important;
+      border-color: #34d399 !important;
+    }
+
+    /* Wrong Answer - Vibrant Red */
+    .option-wrong {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(220, 38, 38, 0.42)) !important;
+      border-color: #ef4444 !important;
+      color: #fef2f2 !important;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.32);
+    }
+
+    .option-wrong .option-badge {
+      background-color: #ef4444 !important;
+      color: #ffffff !important;
+      border-color: #f87171 !important;
+    }
+
+    .option-dimmed {
+      opacity: 0.52;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-question {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulsePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .score-pop {
+      animation: pulsePop 0.3s ease-out;
+    }
+
+    /* Confetti Image Burst Container & Particle Styles */
+    #confettiOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    .confetti-img-piece {
+      position: absolute;
+      top: -80px;
+      border-radius: 4px;
+      object-fit: cover;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      will-change: transform, opacity;
+      animation: confettiImgFall 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes confettiImgFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -40px, 0) rotate(0deg) scale(0.5);
+      }
+      12% {
+        opacity: 1;
+        transform: translate3d(var(--drift-mid, 15px), 18vh, 0) rotate(calc(var(--spin, 360deg) * 0.25)) scale(1.05);
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift-end, -25px), 105vh, 0) rotate(var(--spin, 540deg)) scale(0.85);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fullscreen overlay for the 2.5-second pou-ta.jpg image confetti burst -->
+  <div id="confettiOverlay"></div>
+
+  <div class="app-viewport px-3 py-4 sm:px-6 sm:py-6">
+
+    <!-- ==================== 1. MAIN MENU SCREEN ==================== -->
+    <main id="menuScreen" class="flex-1 flex flex-col items-center justify-center w-full max-w-xl mx-auto my-auto">
+      <div class="glass-card w-full rounded-lg p-6 sm:p-10 text-center flex flex-col items-center justify-center relative overflow-hidden">
+        <!-- Crisp Top Accent Bar -->
+        <div class="w-16 h-1 bg-sky-400 mb-6"></div>
+
+        <!-- Badge -->
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-semibold tracking-wider uppercase bg-sky-950 text-sky-200 border border-sky-700/70 mb-4">
+          <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+          </svg>
+          TESDA Assessment Reviewer
+        </span>
+
+        <!-- Title -->
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight mb-2">
+          COMPUTER SYSTEMS<br/>SERVICING NC II
+        </h1>
+        <p class="text-sky-200/80 text-xs sm:text-sm max-w-md mb-8">
+          Set A to Set E Reviewer
+        </p>
+
+        <!-- Primary Big PLAY Button -->
+        <button id="playBtn" onclick="startQuiz(0)" class="play-btn-glow w-full max-w-xs py-3.5 sm:py-4 px-8 rounded-md text-white font-bold text-lg sm:text-xl tracking-widest uppercase flex items-center justify-center gap-3 cursor-pointer">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          PLAY
+        </button>
+
+        <!-- WEBSITE NI JOHN LEE Branding Directly Below Play -->
+        <div class="mt-6 pt-5 border-t border-sky-800/70 w-full flex flex-col items-center">
+          <p class="text-sm sm:text-base font-bold tracking-[0.18em] uppercase text-sky-200">
+            WEBSITE NI JOHN LEE
+          </p>
+        </div>
+
+        <!-- Optional Quick Set Jump Pills -->
+        <div class="mt-6 w-full">
+          <p class="text-[11px] uppercase tracking-wider text-sky-300/75 mb-2.5 font-semibold">Or Jump Directly to Set (Sequential)</p>
+          <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+            <button onclick="startQuiz(0)" class="py-2 px-1 rounded text-xs sm:text-sm font-bold bg-sky-950 hover:bg-sky-800 text-sky-100 border border-sky-700/70 transition cursor-pointer">
+              SET A
+            </button>
+            <button onclick="startQuiz(30)" class="py-2 px-1 rounded text-xs sm:text-sm font-bold bg-sky-950 hover:bg-sky-800 text-sky-100 border border-sky-700/70 transition cursor-pointer">
+              SET B
+            </button>
+            <button onclick="startQuiz(60)" class="py-2 px-1 rounded text-xs sm:text-sm font-bold bg-sky-950 hover:bg-sky-800 text-sky-100 border border-sky-700/70 transition cursor-pointer">
+              SET C
+            </button>
+            <button onclick="startQuiz(90)" class="py-2 px-1 rounded text-xs sm:text-sm font-bold bg-sky-950 hover:bg-sky-800 text-sky-100 border border-sky-700/70 transition cursor-pointer">
+              SET D
+            </button>
+            <button onclick="startQuiz(120)" class="py-2 px-1 rounded text-xs sm:text-sm font-bold bg-sky-950 hover:bg-sky-800 text-sky-100 border border-sky-700/70 transition cursor-pointer">
+              SET E
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 2. QUIZ GAMEPLAY SCREEN ==================== -->
+    <section id="quizScreen" class="hidden flex-1 flex flex-col justify-between w-full max-w-3xl mx-auto">
+      <!-- Top HUD: Home button, Set indicator, Timer, Points -->
+      <header class="glass-card rounded-lg p-3 sm:p-4 mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="confirmReturnMenu()" title="Back to Main Menu" class="p-2 sm:p-2.5 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition cursor-pointer">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="setBadge" class="px-2 py-0.5 rounded text-xs sm:text-sm font-bold bg-sky-900 text-sky-200 border border-sky-600/60">
+                SET A
+              </span>
+              <span id="setQuestionCounter" class="text-xs sm:text-sm font-semibold text-slate-200">
+                Item 1 of 30
+              </span>
+            </div>
+            <p id="overallCounter" class="text-[11px] text-slate-400 mt-0.5">
+              SET A
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Timer & Points System -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Timer Pill -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-900 border border-slate-700">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span id="timerDisplay" class="font-mono text-xs sm:text-sm font-bold text-amber-300">00:00</span>
+          </div>
+
+          <!-- Points Pill -->
+          <div id="pointsBox" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-950 border border-emerald-700">
+            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+            </svg>
+            <span id="pointsDisplay" class="font-mono text-xs sm:text-sm font-bold text-emerald-300">0 PTS</span>
+          </div>
+        </div>
+
+        <!-- Set Progress Bar -->
+        <div class="w-full h-1.5 bg-slate-900 rounded-sm overflow-hidden mt-1">
+          <div id="progressBar" class="h-full bg-sky-400 transition-all duration-300" style="width: 3.33%"></div>
+        </div>
+      </header>
+
+      <!-- Center Question & Clickable Options Card -->
+      <div id="questionCard" class="glass-card rounded-lg p-5 sm:p-8 flex-1 flex flex-col justify-center my-auto animate-question">
+        <!-- Question Number & Text -->
+        <div class="mb-5 sm:mb-7">
+          <span id="questionNumberLabel" class="inline-block text-xs font-bold uppercase tracking-wider text-sky-400 mb-2">
+            SET A • QUESTION #1
+          </span>
+          <h2 id="questionText" class="text-lg sm:text-2xl font-bold text-white leading-snug">
+            Loading question...
+          </h2>
+        </div>
+
+        <!-- Clickable Choices (A, B, C, D) -->
+        <div id="optionsContainer" class="grid grid-cols-1 gap-2.5 sm:gap-3">
+          <!-- Options injected dynamically in exact A, B, C, D order -->
+        </div>
+
+        <!-- Feedback Banner & Next Button -->
+        <div id="feedbackArea" class="hidden mt-5 sm:mt-6 pt-4 border-t border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div id="feedbackMessage" class="flex items-center gap-2.5 text-sm sm:text-base font-bold">
+            <!-- Dynamic status -->
+          </div>
+          <button id="nextBtn" onclick="nextQuestion()" class="w-full sm:w-auto px-6 py-2.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm sm:text-base tracking-wide border border-sky-400/50 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span id="nextBtnText">Next Question</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Footer -->
+      <footer class="mt-3 text-center">
+        <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-sky-100/85">
+          WEBSITE NI JOHN LEE
+        </p>
+      </footer>
+    </section>
+
+    <!-- ==================== 3. SET TRANSITION MODAL (BETWEEN SETS A-E) ==================== -->
+    <div id="setTransitionModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-4">
+      <div class="glass-card max-w-md w-full rounded-lg p-6 sm:p-8 text-center animate-question">
+        <div class="w-14 h-14 rounded-md bg-emerald-900/70 border border-emerald-500/60 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 id="completedSetTitle" class="text-xl sm:text-2xl font-extrabold text-white mb-1">SET A COMPLETED!</h3>
+        <p id="completedSetStats" class="text-sm text-slate-300 mb-6">
+          You scored 0 / 30 in this set.
+        </p>
+        <button id="continueNextSetBtn" onclick="continueToNextSet()" class="play-btn-glow w-full py-3 px-6 rounded-md text-white font-bold text-base tracking-wider uppercase cursor-pointer">
+          Continue to SET B
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 4. FINAL RESULTS SCREEN ==================== -->
+    <section id="resultsScreen" class="hidden flex-1 flex flex-col items-center justify-center w-full max-w-xl mx-auto my-auto">
+      <div class="glass-card w-full rounded-lg p-6 sm:p-10 text-center animate-question">
+        <div class="w-16 h-16 rounded-md bg-sky-900 border border-sky-600/60 flex items-center justify-center mx-auto mb-5">
+          <svg class="w-9 h-9 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">REVIEWER COMPLETED!</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mb-6">Computer Systems Servicing NC II (Set A – E)</p>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mb-6">
+          <div class="p-3 sm:p-4 rounded-md bg-slate-900 border border-slate-700">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Points</p>
+            <p id="finalPoints" class="text-lg sm:text-2xl font-extrabold text-emerald-400 mt-1">0</p>
+          </div>
+          <div class="p-3 sm:p-4 rounded-md bg-slate-900 border border-slate-700">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Correct</p>
+            <p id="finalCorrect" class="text-lg sm:text-2xl font-extrabold text-sky-400 mt-1">0/150</p>
+          </div>
+          <div class="p-3 sm:p-4 rounded-md bg-slate-900 border border-slate-700">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Time</p>
+            <p id="finalTime" class="text-lg sm:text-2xl font-extrabold text-amber-400 mt-1">00:00</p>
+          </div>
+        </div>
+
+        <div id="finalGradeMessage" class="p-3.5 rounded-md bg-sky-950 border border-sky-700/70 text-sky-200 text-xs sm:text-sm font-medium mb-6">
+          Great job completing the CSS NC II Reviewer!
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="startQuiz(0)" class="play-btn-glow flex-1 py-3 px-6 rounded-md text-white font-bold text-sm sm:text-base uppercase tracking-wider cursor-pointer">
+            Play Again (Set A–E)
+          </button>
+          <button onclick="returnToMenu()" class="flex-1 py-3 px-6 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm sm:text-base uppercase tracking-wider border border-slate-600 transition cursor-pointer">
+            Main Menu
+          </button>
+        </div>
+
+        <p class="mt-6 text-xs font-bold tracking-[0.18em] uppercase text-slate-400">
+          WEBSITE NI JOHN LEE
+        </p>
+      </div>
+    </section>
+
+    <!-- Custom Confirm Modal (No browser alert/confirm used) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4">
+      <div class="glass-card max-w-sm w-full rounded-lg p-6 text-center">
+        <h3 class="text-lg font-extrabold text-white mb-2">Return to Main Menu?</h3>
+        <p class="text-xs sm:text-sm text-slate-300 mb-5">Your current timer and points progress will be reset.</p>
+        <div class="flex gap-3">
+          <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-600 transition cursor-pointer">
+            Cancel
+          </button>
+          <button onclick="returnToMenu()" class="flex-1 py-2.5 rounded-md bg-rose-700 hover:bg-rose-600 text-white font-bold text-sm border border-rose-500 transition cursor-pointer">
+            Yes, Exit
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE QUESTION BANK (150 QUESTIONS: SET A -> SET B -> SET C -> SET D -> SET E)
+    // Strictly ordered 1 to 30 per set. NO shuffling or rumbling.
+    // =========================================================================
+    const QUESTION_BANK = [
+      // ==================== SET A (1 - 30) ====================
+      { set: "SET A", num: 1, q: "What is the common color for the USB 3.0 connector for Standard A receptacles and plugs?", options: ["Black", "Blue", "Red", "White"], ans: 1 },
+      { set: "SET A", num: 2, q: "What type of memory used in the Solid-State Drive (SSD) as a storage?", options: ["Dynamic Random Access Memory (DRAM)", "Flash memory", "Read Only Memory (ROM)", "Static Random Access Memory (SRAM)"], ans: 1 },
+      { set: "SET A", num: 3, q: "It is originally, where the BIOS stored in a standard PC.", options: ["Hard Disk Drive (HDD)", "Random Access Memory (RAM)", "Read Only Memory (ROM)", "Solid State Drive (SSD)"], ans: 2 },
+      { set: "SET A", num: 4, q: "is a complete copy of everything stored on a physical optical disc.", options: ["Backup file", "ISO image", "Memory map", "Stored file"], ans: 1 },
+      { set: "SET A", num: 5, q: "What is the minimum requirement for hard disk drive capacity in Windows 10?", options: ["16 GB for 32-bit OS or 20 GB for 64-bit OS", "20 GB for 32-bit OS or 30 GB for 64-bit OS", "20 GB for 32-bit OS or 40 GB for 64-bit OS", "30 GB for 32-bit OS or 40 GB for 64-bit OS"], ans: 0 },
+      { set: "SET A", num: 6, q: "Where do Windows device drivers store?", options: ["Computer", "Drivers and Settings", "Hardware", "Registry"], ans: 3 },
+      { set: "SET A", num: 7, q: "What is the volt rating of the RED wire in a power supply?", options: ["-5V", "+5V", "-12V", "+12V"], ans: 1 },
+      { set: "SET A", num: 8, q: "is a network cable where one end is T568-A while the other is T568-B configuration.", options: ["Cross-Over", "Extreme", "Roll-Over", "Straight-Thru"], ans: 0 },
+      { set: "SET A", num: 9, q: "In Windows 7, when LAN connection has a cross and red indicator signifies that there is ______.", options: ["emergency that needs attention", "LAN update", "problem with the LAN driver", "virus in the LAN"], ans: 2 },
+      { set: "SET A", num: 10, q: "Which of the following hardware components can connect over a computer network?", options: ["Network Driver", "Network Hardware Card", "Network Interface Card", "Network Module Card"], ans: 2 },
+      { set: "SET A", num: 11, q: "It is a networking device that forwards data packets between computer networks.", options: ["Hub", "Patch Panel", "Router", "Wireless Access Point (WAP)"], ans: 2 },
+      { set: "SET A", num: 12, q: "Wi-Fi is a trademarked phrase, which means ______.", options: ["IEEE.801.11", "IEEE.802.11", "IEEE.803.11", "IEEE.804.11"], ans: 1 },
+      { set: "SET A", num: 13, q: "is a collection of devices connected together in one physical location.", options: ["Campus Area Network (CAN)", "Local Area Network (LAN)", "Metropolitan Area Network (MAN)", "Wide Area Network (WAN)"], ans: 1 },
+      { set: "SET A", num: 14, q: "A type of network that interconnects multiple local area network.", options: ["Campus Area Network", "Local Area Network", "Metropolitan Area Network", "Wide Area Network"], ans: 3 },
+      { set: "SET A", num: 15, q: "A computer program used to prevent, detect, and remove possible threats to the system.", options: ["Anti-virus software", "Defragment software", "Scandisk software", "Direct software"], ans: 0 },
+      { set: "SET A", num: 16, q: "is a two or more PCs are connected and share resources without going through a separate server computer.", options: ["Client Server", "Local Area Network", "Peer to peer network", "Personal Area Network"], ans: 2 },
+      { set: "SET A", num: 17, q: "What IP address used by the virtual machine to communicate over the physical network?", options: ["Customer address", "Internet address", "Private address", "Provider address"], ans: 2 },
+      { set: "SET A", num: 18, q: "What type of version that protects unauthorized network access by utilizing a set-up password?", options: ["Temporal Key Integrity Protocol (TKIP)", "Wi-Fi Protected Setup (WPS)", "WPA2-Enterprise", "WPA2-Personal"], ans: 3 },
+      { set: "SET A", num: 19, q: "consists of the user matrices, and capability tables that govern the rights and privileges of users.", options: ["Access control list", "Statement of Policy", "Systems Management", "Systems-Specific Policy"], ans: 0 },
+      { set: "SET A", num: 20, q: "It occurs when an attacker or trusted insider steals data from a computer system and demands compensation for its return.", options: ["Information Extortion", "Malicious code", "Theft", "Threat"], ans: 0 },
+      { set: "SET A", num: 21, q: "It monitors the initial security accreditation of an information system for tracking of changes.", options: ["Configuration Management", "Continuous Assessment", "Measurement and Metrics", "Network Monitoring"], ans: 0 },
+      { set: "SET A", num: 22, q: "What services in Windows Server that enables administrators to migrate data to a lower-cost and tape media on file servers?", options: ["Data Compression Service", "File Screening Service", "Remote Storage Service", "Volume Shadow Copy Service"], ans: 2 },
+      { set: "SET A", num: 23, q: "What Application group that contains a Client Access Point and with at least one application specific resource?", options: ["Active node", "Cluster", "Cluster resource", "Virtual Cluster Server"], ans: 0 },
+      { set: "SET A", num: 24, q: "A utility tool that test whether a particular host is reachable across an IP network.", options: ["Dxdiag", "Netstat", "Ping", "Tracert"], ans: 2 },
+      { set: "SET A", num: 25, q: "Which of the following keys is not appropriate to enter BIOS setup?", options: ["F1", "F2", "F5", "F10"], ans: 2 },
+      { set: "SET A", num: 26, q: "What enables users of Windows that corrects any problems preventing from booting up normally?", options: ["Disk cleanup", "IPconfig", "Safe mode", "Task Manager"], ans: 2 },
+      { set: "SET A", num: 27, q: "What Starts up recovery options in a computer that essentially boot into the RECOVERY partition of the main hard drive?", options: ["Command Prompt", "Repair Computer", "Safe mode", "System Restore"], ans: 1 },
+      { set: "SET A", num: 28, q: "A single physical hard drive can divide into multiple ______ hard drives.", options: ["Boot", "Local", "Logical", "Single"], ans: 2 },
+      { set: "SET A", num: 29, q: "What are the two types of interface used to communicate between the hard drive and the computer motherboard?", options: ["Advanced Technology Attachment (ATA) and Parallel Advanced Technology Attachment (PATA)", "Advanced Technology Attachment (ATA) and Serial Advanced Technology Attachment (SATA)", "Industry Standard Architecture (ISA) and Advanced Technology Attachment (ATA)", "Parallel Advanced Technology Attachment (PATA) and Industry Standard Architecture (ISA)"], ans: 1 },
+      { set: "SET A", num: 30, q: "What is the spider-like interconnection in millions of pieces of information located on computers around the cyber space?", options: ["Browser", "E-commerce", "Internet of Things (IOT)", "World wide web"], ans: 3 },
+
+      // ==================== SET B (1 - 30) ====================
+      { set: "SET B", num: 1, q: "A compound used to prevent overheating of CPU.", options: ["Central Processing Unit (CPU) separator", "Heat sink insulator", "Interface sink", "Thermal paste"], ans: 3 },
+      { set: "SET B", num: 2, q: "What is the maximum cable length for USB 2.0?", options: ["5 ft.", "1.2 yards", "1.5 meters", "5 meters"], ans: 3 },
+      { set: "SET B", num: 3, q: "What software program stores into a Read Only Memory (ROM)?", options: ["Driver", "Firmware", "Flash IC", "Power On Self-Test (POST)"], ans: 1 },
+      { set: "SET B", num: 4, q: "Disc image also known as ______.", options: ["Hard Disk Drive (HDD) image", "Installer image", "ISO image", "WIM image"], ans: 2 },
+      { set: "SET B", num: 5, q: "What is the minimum hardware requirements of the computer RAM, for Windows 10?", options: ["1 gigabyte (GB) for 32-bit or 2 GB for 64-bit", "1 gigabyte (GB) for 32-bit or 4 GB for 64-bit", "2 gigabyte (GB) for 32-bit or 2 GB for 64-bit", "4 gigabyte (GB) for 32-bit or 4 GB for 64-bit"], ans: 0 },
+      { set: "SET B", num: 6, q: "An extension of Microsoft management console used to manage hardware devices including device drivers.", options: ["Console Manager", "Device Manager", "Hardware Manager", "Peripheral Manager"], ans: 1 },
+      { set: "SET B", num: 7, q: "What is the volt rating of the YELLOW wire in a power supply?", options: ["-5V", "+5V", "-12V", "+12V"], ans: 3 },
+      { set: "SET B", num: 8, q: "A Yost cable, Cisco cable, and a Console cable also known as ______.", options: ["Cross-Over", "Extreme", "Straight-Thru", "Roll-Over"], ans: 3 },
+      { set: "SET B", num: 9, q: "In Server 2008, Local Area Network (LAN) connection icon in a yellow color indicator signifies ______.", options: ["driver problem", "no connectivity", "update", "virus"], ans: 1 },
+      { set: "SET B", num: 10, q: "Light Emitting Diode (LED) in Network Interface Card (NIC) has ______ lights.", options: ["1", "2", "3", "4"], ans: 1 },
+      { set: "SET B", num: 11, q: "Port ______ is an application of network address translation (NAT) that redirects a communication request from one address and port number combination to another.", options: ["Evaluation", "Forwarding", "Request", "Standard"], ans: 1 },
+      { set: "SET B", num: 12, q: "What is the alternative for wired connection that uses radio frequencies to send signals between devices and a router?", options: ["Wireless Fidelity", "Wireless Finder", "Wireless Firmware", "Wireless Fix"], ans: 0 },
+      { set: "SET B", num: 13, q: "is a computer network made up of an interconnection of local area networks (LANs) within a limited geographical area, e.g. corporate buildings.", options: ["Campus Area Network", "Metropolitan Area Network", "System Area Network", "Wide Area Network"], ans: 0 },
+      { set: "SET B", num: 14, q: "What term applies to the interconnection of LAN in a city into 5 to 50 kilometers?", options: ["Campus Area Network", "Local Area Network", "Metropolitan Area Network", "Wide Area Network"], ans: 2 },
+      { set: "SET B", num: 15, q: "Who is assign to monitor the network security, operation and network users?", options: ["Encoder", "End-User", "Network Administrator", "Network Technician"], ans: 2 },
+      { set: "SET B", num: 16, q: "is used to store the user documents with a large amount of memory and storage space.", options: ["Application server", "File server", "Mail server", "Print server"], ans: 1 },
+      { set: "SET B", num: 17, q: "What IP address used by the virtual machine to communicate over the physical network?", options: ["Customer address", "Internet address", "Private address", "Provider address"], ans: 3 },
+      { set: "SET B", num: 18, q: "What type of version that verifies network users through a server and requires a more complicated setup, but provides additional security?", options: ["Temporal Key Integrity Protocol (TKIP)", "WPA2-Enterprise", "WPA2-Personal", "Wi-Fi Protected Setup (WPS)"], ans: 1 },
+      { set: "SET B", num: 19, q: "is a way to identify a specific process to which an Internet or other network message forwarded when it arrives at a server.", options: ["IP address", "PING", "Port number", "Proxy server"], ans: 2 },
+      { set: "SET B", num: 20, q: "An automated software program that executes certain commands when it receives a specific input is ______.", options: ["Bot", "Malicious code", "Spyware", "Threat"], ans: 0 },
+      { set: "SET B", num: 21, q: "enables administrators to configure storage thresholds on particular sets of data stored on server NTFS volumes", options: ["Data Compression", "Extensible File Allocation Table (exFAT)", "FAT-formatted partition", "File System Quota"], ans: 3 },
+      { set: "SET B", num: 22, q: "What feature in Windows Server provides the ability to migrate workloads between a source and target cluster?", options: ["Failback", "Failover", "Live Migration", "Shared storage"], ans: 2 },
+      { set: "SET B", num: 23, q: "What log files that record performance statistics based on the various performance objects and instances available in Performance Monitor?", options: ["Circular Logging", "Counter Logs", "Linear Logging", "View Log File Data"], ans: 1 },
+      { set: "SET B", num: 24, q: "The Recovery Console Command that examines the volume for errors and repairs it.", options: ["Bootcfg", "Bootrec", "Chkdsk", "Mbr"], ans: 2 },
+      { set: "SET B", num: 25, q: "The computer system is functional if it is in ______.", options: ["Auto shut off", "Change option", "Good option", "Normal booting"], ans: 3 },
+      { set: "SET B", num: 26, q: "What Windows update that downloads and installs latest version?", options: ["Check update", "Full updates", "Fully automatic", "Semiautomatic"], ans: 2 },
+      { set: "SET B", num: 27, q: "What is the physically damaged cluster of storage on the hard drive?", options: ["Bad sector", "GUID Partition Table", "Master Boot Record (MBR)", "Volume"], ans: 0 },
+      { set: "SET B", num: 28, q: "It occurs when two or more devices connected with the same IP address in a computer network.", options: ["Dynamic IP address conflict", "IP address conflict", "Private IP address error", "Static IP address error"], ans: 1 },
+      { set: "SET B", num: 29, q: "What storage device should replace if frequent error messages appear while moving files and booting up operating system?", options: ["Flash drive", "Hard disk", "Optical drive", "Random access memory"], ans: 1 },
+      { set: "SET B", num: 30, q: "What Recovery Console Commands that writes a new master boot record on the hard disk drive?", options: ["bmrxif", "bootrec", "chkdsk", "fixmbr"], ans: 3 },
+
+      // ==================== SET C (1 - 30) ====================
+      { set: "SET C", num: 1, q: "What is the maximum cable length for USB 3.0 using a non-twisted pair wire?", options: ["3 meters", "4 meters", "5 meters", "10 meters"], ans: 0 },
+      { set: "SET C", num: 2, q: "M.2 is a form factor for ______.", options: ["Memory", "Motherboard", "Power supply", "Storage drive"], ans: 3 },
+      { set: "SET C", num: 3, q: "What kind of chip stores the settings in the BIOS?", options: ["Advanced Technology eXtended (ATX) Chip", "Basic Input Output System Random Access Memory (BIOS RAM) chip", "Complementary Metal Oxide Semiconductor Read Only Memory (CMOS ROM) chip", "Real Time Clock/Non Volatile Random Access Memory (RTC/NVRAM) chip"], ans: 3 },
+      { set: "SET C", num: 4, q: "It is used as a substitute for actual disc, allowing users to run software without having to load a CD or DVD.", options: ["Bootsys file", "Cmd file", "Hyberfil file", "ISO file"], ans: 3 },
+      { set: "SET C", num: 5, q: "What Windows edition has a program capable of restricting other users to access certain programs in a computer?", options: ["Windows Extreme", "Windows Basic", "Windows Professional", "Windows Ultimate"], ans: 3 },
+      { set: "SET C", num: 6, q: "In what folder that the device driver can be found?", options: ["drv", "Program files", "Registry", "System32"], ans: 3 },
+      { set: "SET C", num: 7, q: "An ideal voltage range on the hotwires of a Molex connector?", options: ["Red = 3.3V, Yellow = 5V", "Red = 5V, Yellow = 3.3V", "Red = 5V, Yellow = 12V", "Red = 12V, Yellow = 5V"], ans: 2 },
+      { set: "SET C", num: 8, q: "What Ethernet cable used to connect computers to hubs & switches?", options: ["Cross-Over", "Extreme", "Roll-Over", "Straight-Thru"], ans: 3 },
+      { set: "SET C", num: 9, q: "A network interface controller also known as ______.", options: ["Hub", "LAN Card", "Switch", "WAP"], ans: 1 },
+      { set: "SET C", num: 10, q: "What Class of IP address is 192.168.0.1?", options: ["Class A", "Class B", "Class C", "Class D"], ans: 2 },
+      { set: "SET C", num: 11, q: "A router that is design to operate in the Internet backbone.", options: ["Bridge", "Core", "Edge", "Network"], ans: 1 },
+      { set: "SET C", num: 12, q: "allows to define a list of devices and only allow those devices on Wi-Fi network.", options: ["MAC Address Filtering", "Service Set Identifier", "Wired Equivalent Privacy", "Wireless Security"], ans: 0 },
+      { set: "SET C", num: 13, q: "What type of network that connects through signals, e.g. infrared?", options: ["Campus Area Network", "Local Area Network", "Wireless Personal Area Network", "Wide Area Network"], ans: 2 },
+      { set: "SET C", num: 14, q: "allows users to move around the coverage area in a line of sight while maintaining a network connection.", options: ["Campus Area Network", "Local Area Network", "Wide Area Network", "Wireless Local Area Network"], ans: 3 },
+      { set: "SET C", num: 15, q: "is an enterprise-level heterogeneous backup and recovery suite.", options: ["NetBackup", "NetCopy", "NetFile", "NetSave"], ans: 0 },
+      { set: "SET C", num: 16, q: "A type of server that allows the central administration and management of network users and network resources.", options: ["Application server", "Database server", "Directory server", "File server"], ans: 2 },
+      { set: "SET C", num: 17, q: "is an information asset suffering damage, unintended modification or disclosure.", options: ["Attack", "Exploit", "Exposure", "Loss"], ans: 3 },
+      { set: "SET C", num: 18, q: "The network security standard that tries to make connections between a router and wireless devices faster and easier.", options: ["TKIP", "WPS", "WPA2-Enterprise", "WPA2-Personal"], ans: 1 },
+      { set: "SET C", num: 19, q: "Which of the following is the most efficient in transferring larger files?", options: ["Control Protocol", "File Transfer Protocol", "Hypertext Transfer Protocol", "Network Time Protocol (NTP)"], ans: 1 },
+      { set: "SET C", num: 20, q: "What technique used to gain unauthorized access to computers, wherein the intruder sends messages with a source IP address?", options: ["Sniffers", "Spam", "Spoofing", "Spyware"], ans: 2 },
+      { set: "SET C", num: 21, q: "It enables administrators to define the types of file that can save within a Windows volume and folder.", options: ["File Classification Infrastructure", "File Compression", "File Encryption", "File Screening"], ans: 3 },
+      { set: "SET C", num: 22, q: "What second clustering technology provides by corresponding client requests across several servers with replicated configurations?", options: ["Cluster quorum", "Hyper-V virtualization", "Network Load Balancing", "Quick Migration"], ans: 2 },
+      { set: "SET C", num: 23, q: "What log files that conserves disk space by ensuring that the performance log file will not continue growing over certain limits?", options: ["Circular Logging", "Counter Logs", "Linear Logging", "View Log File Data"], ans: 0 },
+      { set: "SET C", num: 24, q: "A ______ should be upgraded to receive and transmit strong signals to and from other computer.", options: ["Video card", "Memory card", "Network card", "Sim card"], ans: 2 },
+      { set: "SET C", num: 25, q: "A protocol that provides quick, automatic, and central management for the distribution of IP addresses within a network.", options: ["Domain Name System (DNS)", "Dynamic Host Control Protocol (DHCP)", "Simple Mail Transfer Protocol (SMTP)", "Transmission Control Protocol (TCP)"], ans: 1 },
+      { set: "SET C", num: 26, q: "What command-line tool used to find the IP address that corresponds to a host or domain name?", options: ["Ms dos", "Nslookup", "ping", "tracert"], ans: 1 },
+      { set: "SET C", num: 27, q: "What is the problem of a computer if the time and date keeps on resetting even after fixing in the BIOS?", options: ["CMOS battery failure", "CPU overheating", "Flash memory failure", "System crashing"], ans: 0 },
+      { set: "SET C", num: 28, q: "A tool used for checking the condition of the hard drive with signs like \"Good\", \"Caution\" or \"Bad\".", options: ["CrystalDiskInfo", "Defragmented", "DiskManagement", "Scandisk"], ans: 0 },
+      { set: "SET C", num: 29, q: "A task to do after planning to fix the network is ______.", options: ["Implementing the agreement", "Implementing the idea", "Implementing the result", "Implementing the solution"], ans: 3 },
+      { set: "SET C", num: 30, q: "A process of scanning, identifying, diagnosing and resolving problems, errors and bugs in software.", options: ["Debugging", "Software diagnostic", "Software troubleshooting", "Testing"], ans: 2 },
+
+      // ==================== SET D (1 - 30) ====================
+      { set: "SET D", num: 1, q: "is a 24-pin USB connector system with a rotationally symmetrical connector.", options: ["Extreme Universal Serial Bus (USB)", "Super Universal Serial Bus (USB)", "Ultra Extreme", "Universal Serial Bus (USB) C Thunderbolt"], ans: 3 },
+      { set: "SET D", num: 2, q: "It facilitates communication between the CPU and other devices in the system.", options: ["Basic Input Output System (BIOS)", "Bus", "Chipset", "Random Access Memory (RAM)"], ans: 2 },
+      { set: "SET D", num: 3, q: "What option in the BIOS/UEFI used to overclock computer?", options: ["Clock Basic Input Output System(BIOS)", "Extreme Basic Input Output System(BIOS)", "Power Basic Input Output System(BIOS)", "Voltage Basic Input Output System(BIOS)"], ans: 3 },
+      { set: "SET D", num: 4, q: "Minimum byte capacity of a bootable flash drive for Windows 10 is ______.", options: ["4GB", "8GB", "16GB", "32GB"], ans: 1 },
+      { set: "SET D", num: 5, q: "What is the minimum RAM requirement of Server 2012 R2?", options: ["512MB", "1GB", "2GB", "4GB"], ans: 0 },
+      { set: "SET D", num: 6, q: "In Windows 7, Windows update and security is located in ______.", options: ["Device Manager", "Programs", "Settings", "System Performance"], ans: 2 },
+      { set: "SET D", num: 7, q: "What voltages that ATX12V P1 connector provides for the motherboard?", options: ["3.3V, 5V", "3.3V, 5V, 12V", "3.3V, 12V", "5V, 12V"], ans: 1 },
+      { set: "SET D", num: 8, q: "defined as a structured network cabling system standards for commercial buildings, and between buildings in campus environments.", options: ["ANSI/TIA-567", "ANSI/TIA-568", "ANSI/TIA-566", "ANSI/TIA-587"], ans: 1 },
+      { set: "SET D", num: 9, q: "In networking, ______ refers to pieces of related information that are transferred through a network.", options: ["Access", "Connection", "Packet", "Wi-Fi"], ans: 2 },
+      { set: "SET D", num: 10, q: "What Class of IP addressing is 172.168.10.1?", options: ["Class A", "Class B", "Class C", "Class D"], ans: 1 },
+      { set: "SET D", num: 11, q: "What type of router that enables an internal network to connect to external network?", options: ["Broadband", "Core", "Edge", "Forwarding"], ans: 2 },
+      { set: "SET D", num: 12, q: "What pertains to the maximum data transfer rate of a network for internet connection?", options: ["Backbone", "Backhaul", "Bandwidth", "Broadband"], ans: 2 },
+      { set: "SET D", num: 13, q: "What type of a high-speed network/subnetwork that composed of hosts and interconnects using a variety of technology/topology?", options: ["Campus Area Network", "Local Area Network", "Personal Area Network", "Storage Area Network"], ans: 3 },
+      { set: "SET D", num: 14, q: "It acts like a border router to connect corporate sites to wired access lines.", options: ["Customer Premises Equipment (CPE)", "Network Transfer Equipment (NTE)", "Product Terminal Equipment (PTE)", "Virtual Control Equipment (VCE)"], ans: 0 },
+      { set: "SET D", num: 15, q: "is a process of recognizing a user's identity.", options: ["Authentication", "Authorization", "Encryption", "Identification"], ans: 0 },
+      { set: "SET D", num: 16, q: "A type of server that occupies a large portion of computing territory between the database server and end user.", options: ["Application server", "Client server", "Directory server", "File server"], ans: 0 },
+      { set: "SET D", num: 17, q: "In the context of security, ______ is a privilege or assigned permission for the use of computer data or resources.", options: ["Access", "Asset", "Attack", "Exploit"], ans: 0 },
+      { set: "SET D", num: 18, q: "What media types of 10-megabit Ethernet that compose of broadband coaxial cable carrying multiple baseband channels for a maximum length of 3,600 meters?", options: ["10Base-T", "10BASE-2", "10BASE-5", "10BASE-36"], ans: 3 },
+      { set: "SET D", num: 19, q: "A network security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules.", options: ["Firewall", "Gateway", "Group Policy", "Media Access Control (MAC)"], ans: 0 },
+      { set: "SET D", num: 20, q: "What term used to refer when a system is unavailable?", options: ["Downtime", "Recovery", "Reliability", "Unavailability"], ans: 0 },
+      { set: "SET D", num: 21, q: "Which of the following commands used to certify the peer name resolution in Active Directory?", options: ["DCPROMO", "DNSCMD", "FORMAT", "NSLOOKUP"], ans: 3 },
+      { set: "SET D", num: 22, q: "What active directory protocol used to access data from a database?", options: ["Dynamic Host Control Protocol (DHCP)", "File Transfer Protocol (FTP)", "Simple Mail Transfer Protocol (SMTP)", "Lightweight Directory Access Protocol (LDAP)"], ans: 3 },
+      { set: "SET D", num: 23, q: "Which of the following displays the measures and various real-time statistics on the system's performance?", options: ["Counter Logs", "Counter Monitoring", "View Current Activity", "View Log File Data"], ans: 2 },
+      { set: "SET D", num: 24, q: "What type of peripheral card having media access control address?", options: ["Firmware card", "Network interface card", "Peripheral component interconnect card", "Tuner card"], ans: 1 },
+      { set: "SET D", num: 25, q: "Which of the following is a term for the main patch panel that links to every telecommunication room inside the building?", options: ["Lead extension", "Major distribution line", "Multiplexer", "Vertical cross-connect"], ans: 3 },
+      { set: "SET D", num: 26, q: "An enclosed or semi-enclosed channel that protects, routes and hides cables and wires", options: ["Holder", "Rack", "Panel", "Raceway"], ans: 3 },
+      { set: "SET D", num: 27, q: "A material that slid before crimping both ends of a patch cable and acts to reduce strain in a cable.", options: ["Boot", "Protector", "Shield", "Ring"], ans: 0 },
+      { set: "SET D", num: 28, q: "What test verifies the operation of communication device by sending and receiving data from the same port?", options: ["Data link test", "Loopback test", "Routing test", "Signal test"], ans: 1 },
+      { set: "SET D", num: 29, q: "What networking tool that monitors and intercepts traffic over the computer network?", options: ["Data link analyzer", "Frequency analyzer", "Packet analyzer", "Protocol analyzer"], ans: 2 },
+      { set: "SET D", num: 30, q: "Resistance reading of an open wire is ______.", options: ["Almost zero ohm", "Infinite ohms", "Zero ohm", "10 Mega ohms"], ans: 1 },
+
+      // ==================== SET E (1 - 30) ====================
+      { set: "SET E", num: 1, q: "is an interface standard for a serial bus for high-speed communications also referred as Institute of Electrical and Electronics Engineers (IEEE) 1394 interface.", options: ["Firewire", "Universal Serial Bus (USB)", "Serial Advanced Technology Attachment (SATA)", "Thunderbolt"], ans: 0 },
+      { set: "SET E", num: 2, q: "A microchip to manage data communication between a CPU and a motherboard.", options: ["Inclusive Controller Hub", "Input/Output Controller Hub", "Internal Controller Hub", "Intersystem Controller Hub"], ans: 1 },
+      { set: "SET E", num: 3, q: "A setup option in Unified Extensible Firmware Interface (UEFI)/Basic Input Output System (BIOS) that allows security settings to perform such tasks as locating the device.", options: ["LoJack", "Remote PC On", "Tracker on", "Wake on LAN"], ans: 0 },
+      { set: "SET E", num: 4, q: "A text-based command used for creating bootable flash drive.", options: ["Boot", "Chkdsk", "Diskpart", "Format"], ans: 2 },
+      { set: "SET E", num: 5, q: "What is the minimum Random Access Memory (RAM) requirement of Server 2008 R2?", options: ["512MB", "1GB", "2GB", "4GB"], ans: 0 },
+      { set: "SET E", num: 6, q: "In Windows 7, an indicator tells that a video driver has not installed.", options: ["Displays bios setup only", "NO video display", "Only standard video is displayed", "Three short beeps"], ans: 2 },
+      { set: "SET E", num: 7, q: "A Volt meter reading of a shorted diode.", options: ["Almost zero volt", "Equal to its source voltage", "Half of the source voltage", "Zero volt"], ans: 3 },
+      { set: "SET E", num: 8, q: "is the process of joining two cable ends together.", options: ["Cable conduiting", "Cable passing", "Cable pressing", "Cable splicing"], ans: 3 },
+      { set: "SET E", num: 9, q: "What is a hardware device that enables to connect serial devices across a network?", options: ["Com Port", "Coaxial Cable", "Register Jack", "Terminal Server"], ans: 3 },
+      { set: "SET E", num: 10, q: "What Class of IP addressing is 10.10.10.1?", options: ["Class A", "Class B", "Class C", "Class D"], ans: 0 },
+      { set: "SET E", num: 11, q: "How many device can connect to a wireless router?", options: ["250", "200", "150", "100"], ans: 0 },
+      { set: "SET E", num: 12, q: "A device that acts as a bridge between wireless clients and wired network is ______.", options: ["Access Point", "Broadband", "Hub", "Router"], ans: 0 },
+      { set: "SET E", num: 13, q: "A logical subnetwork that groups collection of devices from the same network switch.", options: ["Enterprise Private Network", "Personal Area", "System Area Network", "Virtual Local Area Network"], ans: 3 },
+      { set: "SET E", num: 14, q: "It is the time lapse between data sent and when received, it can have a big impact on performance.", options: ["Cycle", "Delay", "Gap", "Latency"], ans: 3 },
+      { set: "SET E", num: 15, q: "which means pushing component to its limits and extremes.", options: ["Interface Test", "Logic Test", "Stress Test", "Technical Test"], ans: 2 },
+      { set: "SET E", num: 16, q: "What type of server that enables large numbers users to exchange information near instantaneously and formerly known as Internet Relay Chat (IRC) Servers?", options: ["Directory server", "Proxy Servers", "Real-Time Communication Server", "Server Platforms"], ans: 2 },
+      { set: "SET E", num: 17, q: "It ensures that information and programs are changing only in a specified and authorized manner.", options: ["Availability", "Confidentiality", "Integrity", "Security"], ans: 2 },
+      { set: "SET E", num: 18, q: "What command-line network utility that displays network connections for TCP and routing tables?", options: ["Connections.txt", "Ipconfig", "Netstat", "Ping"], ans: 2 },
+      { set: "SET E", num: 19, q: "What set of rules that describe how software and hardware should interact within a network?", options: ["Communications protocol", "Expanding the network", "Group policy", "Multihomed host"], ans: 0 },
+      { set: "SET E", num: 20, q: "What attack includes the execution of viruses, worms, Trojan horses, and active Web scripts with the intent to destroy or steal information?", options: ["Bot", "Information Extortion", "Malicious code", "Polymorphic"], ans: 2 },
+      { set: "SET E", num: 21, q: "Set of rules for transferring files such as text, graphic images, sound, video and other multimedia files, on the World Wide Web (WWW).", options: ["Accelerated File Transfer Protocol (AFTP)", "File Transfer Protocol", "Hypertext Transfer Protocol (HTTP)", "Simple Mail Transfer Protocol (SMTP)"], ans: 2 },
+      { set: "SET E", num: 22, q: "What is the traditional method used to access server data and using the server message block protocol over TCP/IP?", options: ["File Resource Manager tools", "File System Monitoring", "System Management Tools", "Windows Folder Sharing"], ans: 3 },
+      { set: "SET E", num: 23, q: "What two command-line utilities used to export and import Active Directory object information?", options: ["AllUsers.ldf and objectclass=user", "Csvde and Set-ADComputer", "Ldifde.exe and csvde.exe", "Ping.exe and ping /all"], ans: 2 },
+      { set: "SET E", num: 24, q: "A node in a computer network that allows data to flow from one discrete network to another.", options: ["Gateway", "Hub", "Network Interface Card (NIC)", "Router"], ans: 0 },
+      { set: "SET E", num: 25, q: "What electrical quantities measured when performing continuity testing of twisted pair cable?", options: ["Capacitance", "Conductance", "Inductance", "Resistance"], ans: 3 },
+      { set: "SET E", num: 26, q: "What type of backup used in hard drive, disc, flash drive and external drive that are housed on site?", options: ["Differential Backup", "Incremental Backup", "Full Backup", "Local Backup"], ans: 3 },
+      { set: "SET E", num: 27, q: "What recovery tool in Windows fixes and scans computer problem that prevents computer from booting repeatedly?", options: ["Boot sequence", "Restore point", "Repair and update", "Startup Repair"], ans: 3 },
+      { set: "SET E", num: 28, q: "used to run commands for troubleshooting unbootable operating system.", options: ["Master Boot Record", "Power On Self-Test", "Windows Recovery Environment", "Windows Update"], ans: 2 },
+      { set: "SET E", num: 29, q: "Which of the following electronic components need to discharge electrically before the replacement of parts?", options: ["Capacitor", "Diode", "Resistor", "Transistor"], ans: 0 },
+      { set: "SET E", num: 30, q: "The most current wireless networking standard and can communicate with the older network standards.", options: ["802.11a", "802.11b", "802.11g", "802.11n"], ans: 3 }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentIndex = 0;
+    let startIndex = 0;
+    let points = 0;
+    let correctCount = 0;
+    let setCorrectCount = 0;
+    let answeredCurrent = false;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // DOM Elements
+    const menuScreen = document.getElementById("menuScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultsScreen = document.getElementById("resultsScreen");
+    const setTransitionModal = document.getElementById("setTransitionModal");
+    const confirmModal = document.getElementById("confirmModal");
+
+    const setBadge = document.getElementById("setBadge");
+    const setQuestionCounter = document.getElementById("setQuestionCounter");
+    const overallCounter = document.getElementById("overallCounter");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const pointsDisplay = document.getElementById("pointsDisplay");
+    const pointsBox = document.getElementById("pointsBox");
+    const progressBar = document.getElementById("progressBar");
+
+    const questionCard = document.getElementById("questionCard");
+    const questionNumberLabel = document.getElementById("questionNumberLabel");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackArea = document.getElementById("feedbackArea");
+    const feedbackMessage = document.getElementById("feedbackMessage");
+    const nextBtnText = document.getElementById("nextBtnText");
+    const confettiOverlay = document.getElementById("confettiOverlay");
+
+    // =========================================================================
+    // 2.5-SECOND POU-TA.JPG IMAGE CONFETTI SYSTEM
+    // =========================================================================
+    const CONFETTI_CANDIDATE_PATHS = [
+      "pou-ta.jpg",
+      "file:///C:/Users/Junli/Documents/reviewir/pou-ta.jpg"
+    ];
+    let activeConfettiSrc = CONFETTI_CANDIDATE_PATHS[0];
+    let confettiPathIndex = 0;
+
+    function handleConfettiImgFallback(imgEl) {
+      confettiPathIndex++;
+      if (confettiPathIndex < CONFETTI_CANDIDATE_PATHS.length) {
+        activeConfettiSrc = CONFETTI_CANDIDATE_PATHS[confettiPathIndex];
+        imgEl.src = activeConfettiSrc;
+      } else {
+        // Fallback badge if local file access is blocked
+        activeConfettiSrc = "https://placehold.co/96x96/0284c7/ffffff?text=POU-TA";
+        imgEl.src = activeConfettiSrc;
+      }
+    }
+
+    function triggerImageConfetti() {
+      const pieceCount = 28;
+      for (let i = 0; i < pieceCount; i++) {
+        const piece = document.createElement("img");
+        piece.src = activeConfettiSrc;
+        piece.className = "confetti-img-piece";
+        piece.onerror = function () {
+          handleConfettiImgFallback(this);
+        };
+
+        const size = Math.floor(Math.random() * 28) + 42; // 42px to 70px
+        const startLeft = Math.random() * 94; // 0% to 94%
+        const delay = (Math.random() * 0.35).toFixed(2);
+        const driftMid = `${Math.floor((Math.random() - 0.5) * 140)}px`;
+        const driftEnd = `${Math.floor((Math.random() - 0.5) * 240)}px`;
+        const spin = `${Math.floor((Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 360))}deg`;
+
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size}px`;
+        piece.style.left = `${startLeft}vw`;
+        piece.style.animationDelay = `${delay}s`;
+        piece.style.setProperty("--drift-mid", driftMid);
+        piece.style.setProperty("--drift-end", driftEnd);
+        piece.style.setProperty("--spin", spin);
+
+        confettiOverlay.appendChild(piece);
+
+        // Remove after 2.5s + stagger delay
+        setTimeout(() => {
+          if (piece.parentNode) {
+            piece.parentNode.removeChild(piece);
+          }
+        }, 2900);
+      }
+    }
+
+    // =========================================================================
+    // TIMER FUNCTIONS
+    // =========================================================================
+    function formatTime(secs) {
+      const mins = Math.floor(secs / 60).toString().padStart(2, "0");
+      const remSecs = (secs % 60).toString().padStart(2, "0");
+      return `${mins}:${remSecs}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        timerDisplay.textContent = formatTime(elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & QUIZ FLOW
+    // =========================================================================
+    function startQuiz(initialIdx = 0) {
+      startIndex = initialIdx;
+      currentIndex = initialIdx;
+      points = 0;
+      correctCount = 0;
+      setCorrectCount = 0;
+      elapsedSeconds = 0;
+
+      timerDisplay.textContent = "00:00";
+      pointsDisplay.textContent = "0 PTS";
+
+      menuScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      setTransitionModal.classList.add("hidden");
+      confirmModal.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      startTimer();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const item = QUESTION_BANK[currentIndex];
+
+      // Retrigger subtle card animation
+      questionCard.classList.remove("animate-question");
+      void questionCard.offsetWidth;
+      questionCard.classList.add("animate-question");
+
+      // Update Header HUD
+      setBadge.textContent = item.set;
+      setQuestionCounter.textContent = `Item ${item.num} of 30`;
+      overallCounter.textContent = `${item.set} • Item ${item.num}`;
+      progressBar.style.width = `${(item.num / 30) * 100}%`;
+
+      // Update Question
+      questionNumberLabel.textContent = `${item.set} • QUESTION #${item.num}`;
+      questionText.textContent = `${item.num}. ${item.q}`;
+
+      // Hide Feedback
+      feedbackArea.classList.add("hidden");
+
+      // Render Choices Strictly in A, B, C, D order
+      optionsContainer.innerHTML = "";
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn w-full text-left p-3.5 sm:p-4 rounded-md flex items-center gap-3.5 sm:gap-4 cursor-pointer group";
+        btn.dataset.index = idx;
+        btn.onclick = () => handleSelectAnswer(idx);
+
+        btn.innerHTML = `
+          <span class="option-badge w-8 h-8 sm:w-9 sm:h-9 rounded bg-slate-900 border border-slate-600 text-slate-200 font-bold text-sm sm:text-base flex items-center justify-center shrink-0 transition-colors">
+            ${LETTERS[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-medium text-slate-100 leading-snug flex-1">
+            ${optText}
+          </span>
+          <span class="status-icon shrink-0"></span>
+        `;
+
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleSelectAnswer(selectedIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const item = QUESTION_BANK[currentIndex];
+      const correctIdx = item.ans;
+      const isCorrect = selectedIdx === correctIdx;
+      const buttons = optionsContainer.querySelectorAll(".option-btn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("cursor-pointer");
+        const iconSlot = btn.querySelector(".status-icon");
+
+        if (idx === correctIdx) {
+          // Highlight Right Answer in Green
+          btn.classList.add("option-correct");
+          iconSlot.innerHTML = `
+            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          `;
+        } else if (idx === selectedIdx && !isCorrect) {
+          // Highlight Wrong Selected Answer in Red
+          btn.classList.add("option-wrong");
+          iconSlot.innerHTML = `
+            <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          `;
+        } else {
+          btn.classList.add("option-dimmed");
+        }
+      });
+
+      if (isCorrect) {
+        points += 10;
+        correctCount++;
+        setCorrectCount++;
+        pointsDisplay.textContent = `${points} PTS`;
+
+        pointsBox.classList.remove("score-pop");
+        void pointsBox.offsetWidth;
+        pointsBox.classList.add("score-pop");
+
+        // Trigger 2.5-second pou-ta.jpg image confetti
+        triggerImageConfetti();
+
+        feedbackMessage.innerHTML = `
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400">✓</span>
+          <span class="text-emerald-400">Correct! +10 Points</span>
+        `;
+      } else {
+        feedbackMessage.innerHTML = `
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-rose-500/20 text-rose-400">✕</span>
+          <span class="text-rose-400">Wrong! Correct answer is <strong class="text-emerald-400">${LETTERS[correctIdx]}</strong></span>
+        `;
+      }
+
+      // Configure Next Button Label
+      if (currentIndex === QUESTION_BANK.length - 1) {
+        nextBtnText.textContent = "Finish & View Results";
+      } else if ((currentIndex + 1) % 30 === 0) {
+        nextBtnText.textContent = `Complete ${item.set}`;
+      } else {
+        nextBtnText.textContent = "Next Question";
+      }
+
+      feedbackArea.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (!answeredCurrent) return;
+
+      // Check if we reached the very end (Set E #30)
+      if (currentIndex >= QUESTION_BANK.length - 1) {
+        showFinalResults();
+        return;
+      }
+
+      // Check if we just finished a 30-item Set (Set A, B, C, or D)
+      if ((currentIndex + 1) % 30 === 0) {
+        const finishedSet = QUESTION_BANK[currentIndex].set;
+        const upcomingSet = QUESTION_BANK[currentIndex + 1].set;
+        document.getElementById("completedSetTitle").textContent = `${finishedSet} COMPLETED!`;
+        document.getElementById("completedSetStats").textContent = `You got ${setCorrectCount} out of 30 items right in ${finishedSet}. Total Score: ${points} PTS.`;
+        document.getElementById("continueNextSetBtn").textContent = `Proceed to ${upcomingSet}`;
+        setTransitionModal.classList.remove("hidden");
+        return;
+      }
+
+      currentIndex++;
+      renderQuestion();
+    }
+
+    function continueToNextSet() {
+      setCorrectCount = 0;
+      setTransitionModal.classList.add("hidden");
+      currentIndex++;
+      renderQuestion();
+    }
+
+    function showFinalResults() {
+      stopTimer();
+      quizScreen.classList.add("hidden");
+      setTransitionModal.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+
+      const totalAttempted = QUESTION_BANK.length - startIndex;
+      const accuracy = Math.round((correctCount / totalAttempted) * 100);
+
+      document.getElementById("finalPoints").textContent = `${points} PTS`;
+      document.getElementById("finalCorrect").textContent = `${correctCount}/${totalAttempted}`;
+      document.getElementById("finalTime").textContent = formatTime(elapsedSeconds);
+
+      const gradeMsg = document.getElementById("finalGradeMessage");
+      if (accuracy >= 80) {
+        gradeMsg.textContent = `Outstanding! ${accuracy}% Accuracy — You are ready for the CSS NC II Assessment!`;
+      } else if (accuracy >= 60) {
+        gradeMsg.textContent = `Good job! ${accuracy}% Accuracy — Keep reviewing Set A to Set E to master every item.`;
+      } else {
+        gradeMsg.textContent = `${accuracy}% Accuracy — Practice again from Set A to E to boost your score!`;
+      }
+    }
+
+    function confirmReturnMenu() {
+      confirmModal.classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      confirmModal.classList.add("hidden");
+    }
+
+    function returnToMenu() {
+      stopTimer();
+      confirmModal.classList.add("hidden");
+      setTransitionModal.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      menuScreen.classList.remove("hidden");
+    }
+
+    // Keyboard shortcuts for desktop users (A/B/C/D or 1/2/3/4, Enter/Space for Next)
+    document.addEventListener("keydown", (e) => {
+      if (quizScreen.classList.contains("hidden")) return;
+      if (!setTransitionModal.classList.contains("hidden")) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          continueToNextSet();
+        }
+        return;
+      }
+      if (!confirmModal.classList.contains("hidden")) return;
+
+      const key = e.key.toUpperCase();
+      if (!answeredCurrent) {
+        if (key === "A" || key === "1") handleSelectAnswer(0);
+        else if (key === "B" || key === "2") handleSelectAnswer(1);
+        else if (key === "C" || key === "3") handleSelectAnswer(2);
+        else if (key === "D" || key === "4") handleSelectAnswer(3);
+      } else {
+        if (e.key === "Enter" || e.key === "ArrowRight") {
+          e.preventDefault();
+          nextQuestion();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
